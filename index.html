@@ -36,6 +36,7 @@ img{display:block;max-width:100%}
 .bl{bottom:22px;left:26px;display:flex;gap:8px;align-items:center;transition:color .4s}
 .br{bottom:22px;right:26px;transition:color .4s,opacity .4s}
 body.dark .logo,body.dark .tr,body.dark .bl,body.dark .br{color:#fff}
+.logo,.tr,.bl{transition:color .4s,opacity .4s}body.scrolled .logo,body.scrolled .tr,body.scrolled .bl{opacity:0!important;pointer-events:none}
 body.menu .pill .dot{transform:scale(1.6)}
 @media(max-width:700px){.tr{display:none}.logo{top:24px;left:18px}.bl,.br{display:none}.pill{height:32px;padding-left:13px}}
 </style>
@@ -426,7 +427,7 @@ $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText('vmoazamian@g
 const odIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.querySelectorAll('.c').forEach((c,i)=>{c.style.transform=`translateY(-${e.target.dataset.n[i]}em)`});odIO.unobserve(e.target)}),{threshold:.4});
 $$('.od').forEach(o=>odIO.observe(o));
 /* dark chrome + statement video */
-const darkCheck=()=>{const y=innerHeight*.05;document.body.classList.toggle('dark',$$('[data-dark]').some(s=>{const r=s.getBoundingClientRect();return r.top<=y&&r.bottom>y}));$('#scrollHint').style.opacity=scrollY>200?0:1};
+const darkCheck=()=>{const y=innerHeight*.05;document.body.classList.toggle('dark',$$('[data-dark]').some(s=>{const r=s.getBoundingClientRect();return r.top<=y&&r.bottom>y}));$('#scrollHint').style.opacity=scrollY>200?0:1;document.body.classList.toggle('scrolled',scrollY>innerHeight*.5)};
 addEventListener('scroll',darkCheck,{passive:true});darkCheck();
 /* menu links close */
 $$('#menu nav a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
