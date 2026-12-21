@@ -92,7 +92,7 @@ body.menu .mn .ft{opacity:1}
 
 .camp{position:fixed;inset:0;z-index:80;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .camp[hidden]{display:none}
-.camp .x{position:fixed;top:18px;right:22px;z-index:3;background:var(--ink);color:#fff;border:0;border-radius:99px;padding:12px 20px;font-size:12px;letter-spacing:.12em;cursor:pointer}
+.camp .x{position:fixed;top:18px;left:22px;z-index:3;background:var(--ink);color:#fff;border:0;border-radius:99px;padding:12px 20px;font-size:12px;letter-spacing:.12em;cursor:pointer}
 .camp .hd{padding:15vh 4vw 6vh}
 .camp .hd .k{color:var(--g);margin:0 0 18px}
 .camp .hd h2{font:800 clamp(54px,11vw,190px)/.84 var(--sans);letter-spacing:-.065em;margin:0;text-transform:uppercase}
@@ -104,7 +104,9 @@ body.menu .mn .ft{opacity:1}
 .camp .nx small{color:var(--g)}
 .camp .nx b{display:block;font:800 clamp(40px,7vw,120px)/.9 var(--sans);letter-spacing:-.06em;text-transform:uppercase;margin-top:12px}
 .camp .nx i{font-style:normal;font-size:clamp(40px,6vw,100px)}
-body.campo{overflow:hidden}
+body.campo{overflow:hidden}.camp .gb{padding:4vh 4vw 12vh}.camp .gb button{display:inline-flex;align-items:center;gap:12px;border:0;border-radius:99px;padding:16px 28px;background:var(--ink);color:#fff;font-size:15px;letter-spacing:.1em;cursor:pointer;transition:transform .3s}.camp .gb button:hover{transform:scale(1.04)}.camp.dk .gb button{background:#f2f2f0;color:#111}
+@media(max-width:700px){.camp .gb{padding:30px 18px 70px}}
+
 .camp .sgl{margin:6vh 4vw 2vh;color:var(--g)}
 .camp .hd+.sgg{margin-top:2vh}.camp .sgg{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4vw;margin:0 4vw}
 .camp .sg{color:inherit;text-decoration:none;display:block}
@@ -116,7 +118,7 @@ body.campo{overflow:hidden}
 .camp .sgg+.sgl{margin-top:10vh}
 @media(max-width:700px){.camp .sgg{grid-template-columns:1fr 1fr;gap:12px;margin:0 18px}.camp .sgl{margin:36px 18px 14px}}
 
-@media(max-width:700px){.camp .hd{padding:90px 18px 28px}.camp .x{top:12px;right:12px}.camp .nx{margin:60px 18px 0}}
+@media(max-width:700px){.camp .hd{padding:90px 18px 28px}.camp .x{top:12px;left:12px}.camp .nx{margin:60px 18px 0}}
 </style>
 <section class="hero" id="top">
  <div class="st">
@@ -260,7 +262,7 @@ body.campo{overflow:hidden}
  <a class="all m" href="#s-ecom">View all e-commerce work <i>→</i></a>
 </section>
 
-<div class="camp" id="camp" role="dialog" aria-modal="true" aria-label="Campaign" hidden><button class="x m" id="campX">Close ✕</button><div id="campC"></div></div>
+<div class="camp" id="camp" role="dialog" aria-modal="true" aria-label="Campaign" hidden><button class="x m" id="campX">← Go back</button><div id="campC"></div></div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Viewer"><button class="x" id="lbX">Close ✕</button><div id="lbC"></div></div>
 
 <!-- ============ DISCIPLINES ============ -->
@@ -384,16 +386,17 @@ const ECOM=[["p","ecom/p33.jpg",1067,1600],["p","ecom/p28.jpg",1067,1600],["p","
 const camp=$('#camp'),campC=$('#campC'),ids=WORKS.map(w=>w.id);let fromLink=false,lastY=0;
 const show=id=>{const d=CPD[id];if(!d)return;const w=d.w,nx=ids[(ids.indexOf(id)+1)%ids.length],nw=CPD[nx].w;
  campC.innerHTML=`<header class="hd"><p class="m k">${d.ed?'Editorial':'Campaign'} — ${esc(w.code)}</p><h2>${esc(w.t)}</h2><p class="m s">${esc(w.season)} — ${esc(w.loc)}</p></header><article class="sc">${d.film}<div class="meta"><div><p class="m rl">The concept</p><p class="ds2">${esc(w.line)}</p></div><div><p class="m rl">My role</p><p class="ds2">${esc(w.role)}</p><p class="m rl">Discipline</p><p class="ds2">${esc(w.kind)}</p></div></div>${d.items}</article>${d.ed?'<a class="nx" href="#s-styling"><span><small class="m">Back to</small><b>Styling</b></span><i>→</i></a>':`<a class="nx" href="#c-${nx}"><span><small class="m">Next campaign</small><b>${esc(nw.t)}</b></span><i>→</i></a>`}`;
- camp.hidden=false;document.body.classList.add('campo');camp.scrollTop=0;
+ camp.hidden=false;document.body.classList.add('campo');camp.scrollTop=0;addBack();
  campC.querySelectorAll('video').forEach(v=>vIO.observe(v));};
 const hide=()=>{campC.querySelectorAll('video').forEach(v=>{vIO.unobserve(v);v.pause()});camp.hidden=true;campC.innerHTML='';document.body.classList.remove('campo')};
+const addBack=()=>{campC.insertAdjacentHTML('beforeend','<div class="gb"><button class="m" type="button">← Go back</button></div>');campC.querySelector('.gb button').onclick=()=>$('#campX').click()};
 const showS=()=>{const cv=d=>d.w.img&&d.w.img[0]?`h/${d.w.img[0][0]}`:'';
  const card=(id,lab)=>{const d=CPD[id];const im=cv(d);return `<a class="sg" href="#c-${id}"><div class="im">${im?`<img src="${im}" alt="${esc(d.w.t)}" loading="lazy">`:(()=>{const c=(CLIPS[id]||[]).find(x=>x[1]==='P');return c?`<video src="h/${c[0]}" muted loop playsinline autoplay preload="metadata"></video>`:''})()}</div><small class="m">${lab} — ${esc(d.w.code)}</small><b>${esc(d.w.t)}</b></a>`};
  campC.innerHTML=`<header class="hd"><p class="m k">Discipline — 02</p><h2>Styling</h2><p class="m s">Translating creative concepts into visual identity through clothing, silhouettes, textures and composition.</p></header><div class="sgg">${[...WORKS.map(w=>card(w.id,'Campaign')),...EDITS.map(e=>card(e.id,'Editorial'))].join('')}</div>`;
- camp.hidden=false;document.body.classList.add('campo');camp.scrollTop=0};
+ camp.hidden=false;document.body.classList.add('campo');camp.scrollTop=0;addBack()};
 const showE=()=>{const n=ECOM.length;
  campC.innerHTML=`<header class="hd"><p class="m k">Discipline — E-commerce</p><h2 style="white-space:nowrap;font-size:min(11.2vw,190px)">E-commerce</h2><p class="m s">One visual language, from campaign to checkout.</p></header><div class="eg">${ECOM.map(([k,f],i)=>`<figure><button class="lbx" ${k==='p'?`data-img="${f}"`:`data-vid="${f}.mp4"`} aria-label="Open">${k==='p'?`<img src="${f}" alt="DELAOSTIA e-commerce" loading="lazy">`:`<video data-src="${f}.mp4" poster="${f}.jpg" muted loop playsinline preload="none"></video>`}</button><figcaption class="m"><span>${String(i+1).padStart(2,'0')} / ${n}</span><span>${k==='p'?'Photo':'Video'}</span></figcaption></figure>`).join('')}</div>`;
- camp.classList.add('dk');camp.hidden=false;document.body.classList.add('campo');camp.scrollTop=0;campC.querySelectorAll('video').forEach(v=>vIO.observe(v))};
+ camp.classList.add('dk');camp.hidden=false;document.body.classList.add('campo');camp.scrollTop=0;addBack();campC.querySelectorAll('video').forEach(v=>vIO.observe(v))};
 const route=()=>{camp.classList.remove('dk');const m=location.hash.match(/^#c-(.+)$/);if(location.hash==='#s-ecom')showE();else if(location.hash==='#s-styling')showS();else if(m&&CPD[m[1]])show(m[1]);else if(!camp.hidden){hide();scrollTo(0,lastY)}};
 addEventListener('hashchange',route);
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#c-"],a[href="#s-styling"],a[href="#s-ecom"]');if(a&&camp.hidden){lastY=scrollY;fromLink=true}});
