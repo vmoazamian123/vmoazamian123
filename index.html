@@ -69,7 +69,7 @@ body.menu .mn .ft{opacity:1}
 <div class="mn" id="menu" aria-hidden="true">
  <div class="ph"><img class="bw" src="h/me1.jpg" alt="Valentina Moazamian"></div>
  <div class="pn"><span class="bar"></span>
-  <nav><a href="#top">Home</a><a href="#about">About me</a><a href="#experience">Experience</a><a href="#works">Campaigns</a><a href="#disciplines">Disciplines</a><a href="#contact">Contact</a></nav>
+  <nav><a href="#top">Home</a><a href="#about">About me</a><a href="#experience">Experience</a><a href="#works">Campaigns</a><a href="#ecommerce">E-commerce</a><a href="#s-styling">Styling</a><a href="#contact">Contact</a></nav>
   <div class="ft m"><span>Creative Director</span><span>Buenos Aires</span></div>
  </div>
 </div>
@@ -228,10 +228,10 @@ body.campo{overflow:hidden}
 
 <style>
 .ec{background:#0c0c0b;color:#f2f2f0;padding:16vh 0 14vh;overflow:hidden}
-.ec .eh{display:flex;justify-content:space-between;align-items:end;gap:30px;padding:0 4vw;margin-bottom:8vh}
+.ec .eh{display:flex;flex-direction:column;align-items:flex-start;gap:28px;padding:0 4vw;margin-bottom:8vh}
 .ec .big{color:#6e6e6c}
 .ec h2{font:800 clamp(52px,11.2vw,210px)/.82 var(--sans);letter-spacing:-.07em;margin:0;text-transform:uppercase;white-space:nowrap}
-.ec .eh p{max-width:320px;color:#a9a9a6;margin:0}
+.ec .eh p{max-width:460px;color:#a9a9a6;margin:0}
 .ec .strip{display:flex;gap:14px;width:max-content;animation:ecm 70s linear infinite}
 .ec .strip:hover{animation-play-state:paused}
 @keyframes ecm{to{transform:translateX(-50%)}}
@@ -280,10 +280,7 @@ body.campo{overflow:hidden}
 .cd .lk{display:inline-flex;gap:8px;align-items:center;font-weight:600}
 @media(max-width:700px){.cd{grid-template-columns:1fr}.cd:nth-child(n){transform:none}.ds .word b{font-size:17vw}}
 </style>
-<section class="ds" id="disciplines">
- <div class="word"><b>Disciplines</b></div>
- <div class="cards" id="cards"></div>
-</section>
+
 
 <!-- ============ NUMBERS ============ -->
 <style>
@@ -367,7 +364,7 @@ $('#scenes').innerHTML=WORKS.map((w,i)=>{const fs=`min(${Math.round(150/Math.max
  CPD[w.id]={w,film:film.replace('<span class="pl m">▶ Fashion film — tap for sound</span>','<span class="pl m">▶ Play with sound</span>'),items:lay(2,'dsk',mix2)+lay(1.6,'mbl',mix2)};
  return `<article class="sc" style="--fs:${fs};--fm:${fm}"><h3>${w.t.split(' ').map(wd=>`<b class="wd">${[...wd].map(c=>`<span>${esc(c)}</span>`).join('')}</b>`).join(' ')}</h3>${film}${items}<div class="meta"><div><p class="yr">${w.t===w.code?'Campaign':esc(w.t)} <b>${w.code}</b></p><p class="m sub">${esc(w.season)} — ${esc(w.loc)}</p><p class="ds2">${esc(w.line)}</p></div><div><p class="m rl">My role</p><p class="ds2">${esc(w.role)}</p><p class="m rl">Discipline</p><p class="ds2">${esc(w.kind)}</p><a class="go m" href="#c-${w.id}">View campaign</a></div></div></article>`}).join('');
 /* cards */
-$('#cards').innerHTML=CARDS.map(([t,d,im,h],i)=>`<a class="cd" href="${h}"><div class="im">${!im?'':im.endsWith('.mp4')?`<video class="bw" src="${im}" muted loop playsinline autoplay preload="metadata"></video>`:`<img class="bw" src="${im}" alt="${esc(t)}" loading="lazy">`}</div><div><span class="n m">${pad(i+1)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p><span class="lk">View work →</span></div></a>`).join('');
+if($('#cards'))$('#cards').innerHTML=CARDS.map(([t,d,im,h],i)=>`<a class="cd" href="${h}"><div class="im">${!im?'':im.endsWith('.mp4')?`<video class="bw" src="${im}" muted loop playsinline autoplay preload="metadata"></video>`:`<img class="bw" src="${im}" alt="${esc(t)}" loading="lazy">`}</div><div><span class="n m">${pad(i+1)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p><span class="lk">View work →</span></div></a>`).join('');
 /* counters */
 $('#cnt').innerHTML=COUNT.map(([n,t])=>`<div><div class="od" data-n="${pad(n)}">${[...pad(n)].map(()=>`<span class="c">${[...Array(10).keys()].map(k=>`<span>${k}</span>`).join('')}</span>`).join('')}</div><p class="m">${esc(t)}</p></div>`).join('');
 /* scene films autoplay when visible */
@@ -470,7 +467,7 @@ if(!reduce){document.head.append(css);document.documentElement.classList.add('an
   /* parallax */
   if(!mob())PX.forEach(o=>{const r=o.sec.getBoundingClientRect();if(r.bottom<-200||r.top>vh+200)return;const q=(r.top+r.height/2-vh/2)/vh;o.e.style.transform=`translateY(${(q*o.s*vh*1.1).toFixed(1)}px)`});
   if(!mob())H3.forEach(o=>{const r=o.h.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;const q=Math.max(-1,Math.min(1,(r.top+r.height/2-vh/2)/vh));o.h.style.translate=`${(q*5).toFixed(2)}% 0`});
-  const dr=ds.getBoundingClientRect();const dq=Math.min(1,Math.max(0,(vh-dr.top)/(dr.height+vh)));word.style.transform=`scale(${.8+.3*dq})`;
+  if(ds){const dr=ds.getBoundingClientRect();const dq=Math.min(1,Math.max(0,(vh-dr.top)/(dr.height+vh)));word.style.transform=`scale(${.8+.3*dq})`;}
  };
  addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(frame)}},{passive:true});addEventListener('resize',frame);setTimeout(frame,1400);frame();
 }
