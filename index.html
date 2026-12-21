@@ -327,7 +327,7 @@ $('#scenes').innerHTML=WORKS.map((w,i)=>{const fs=`min(${Math.round(150/Math.max
   if(it.c)return `<figure class="it ${it.o}" style="${st}"><button class="lbx" data-vid="h/${it.c}" aria-label="Open video"><video data-src="h/${it.c}" poster="h/${it.c.replace('.mp4','.jpg')}" muted loop playsinline preload="none"></video></button></figure>`;
   return `<figure class="it ${it.o}" style="${st}"><button class="lbx" data-img="h/${it.f}" aria-label="Open photo"><img src="h/${it.f}" alt="${esc(w.t)}" loading="lazy"></button></figure>`};
  const pack=(arr,tgt)=>{const rows=[];let r=[],sum=0;arr.forEach(it=>{r.push(it);sum+=AR[it.o];if(sum>=tgt-.01){rows.push(r);r=[];sum=0}});
-  if(r.length){const s2=r.reduce((x,it)=>x+AR[it.o],0),pv=rows[rows.length-1],ps=pv?pv.reduce((x,it)=>x+AR[it.o],0):0;if(tgt>2&&pv&&s2<1.7&&ps+s2<=4.01)pv.push(...r);else rows.push(r)}return rows};
+  if(r.length){const s2=r.reduce((x,it)=>x+AR[it.o],0),pv=rows[rows.length-1],ps=pv?pv.reduce((x,it)=>x+AR[it.o],0):0;if(tgt>=2&&pv&&s2<1.7&&ps+s2<=4.01)pv.push(...r);else if(tgt<2&&pv&&r.length===1&&r[0].o==='P'&&pv.length===1&&pv[0].o==='P')pv.push(...r);else rows.push(r)}return rows};
  const lay=(tgt,cls,arr=mix)=>arr.length?`<div class="mix ${cls}">${pack(arr,tgt).map(r=>`<div class="rw">${r.map(it=>fig(it,r.length===1?tgt:0)).join('')}</div>`).join('')}</div>`:'';
  const items=lay(2.4,'dsk')+lay(1.6,'mbl');
  CPD[w.id]={w,film:film.replace('<span class="pl m">▶ Fashion film — tap for sound</span>','<span class="pl m">▶ Play with sound</span>'),items:lay(2,'dsk',mix2)+lay(1.6,'mbl',mix2)};
@@ -341,7 +341,7 @@ const vIO=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIn
 $$('.sc video').forEach(v=>vIO.observe(v));
 EDITS.forEach(w=>{const AR={P:.8,L:1.6};const arr=w.img.map(([f,o])=>({f,o}));
  const fig=(it,solo)=>`<figure class="it ${it.o}" style="flex:${solo||AR[it.o]} 1 0;aspect-ratio:${solo||AR[it.o]}"><button class="lbx" data-img="h/${it.f}" aria-label="Open photo"><img src="h/${it.f}" alt="${esc(w.t)}" loading="lazy"></button></figure>`;
- const rows=(tgt)=>{const R=[];let r=[],sm=0;arr.forEach(it=>{r.push(it);sm+=AR[it.o];if(sm>=tgt-.01){R.push(r);r=[];sm=0}});if(r.length)R.push(r);return R.map(x=>`<div class="rw">${x.map(it=>fig(it,x.length===1&&it.o==='P'?(tgt>2?1.6:1):0)).join('')}</div>`).join('')};
+ const rows=(tgt)=>{const R=[];let r=[],sm=0;arr.forEach(it=>{r.push(it);sm+=AR[it.o];if(sm>=tgt-.01){R.push(r);r=[];sm=0}});if(r.length){const s2=r.reduce((a,it)=>a+AR[it.o],0),pv=R[R.length-1];if(tgt>2&&pv&&s2<1.7)pv.push(...r);else R.push(r)}return R.map(x=>`<div class="rw">${x.map(it=>fig(it,x.length===1&&it.o==='P'?(tgt>2?1.6:1):0)).join('')}</div>`).join('')};
  CPD[w.id]={w,ed:1,film:'',items:`<div class="mix dsk">${rows(2.4)}</div><div class="mix mbl">${rows(1.6)}</div>`}});
 
 /* campaign pages */
