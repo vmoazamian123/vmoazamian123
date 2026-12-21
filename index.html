@@ -311,7 +311,10 @@ const CLIPS2={"against": [["clips/against-x0.mp4", "L"], ["clips/against-x1.mp4"
 const CPD={};
 const EDITS=[{id:'summer-editorial',t:'Summer Editorial',code:'SS25',season:'Summer 2025',loc:'Argentina',kind:'Editorial · Creative Direction & Styling',
  line:'Swimwear, key seasonal pieces and festive looks, set against open spaces and luminous summer light. The editorial plays with sun, water and skin, balancing ease and glamour — from bold swimwear by the pool to sparkling evening pieces under an open sky.',
- role:'Creative direction, styling and production.',img:[['summer-hd0.jpg','P'],['summer-hd1.jpg','P'],['summer-hd2.jpg','P']]}];
+ role:'Creative direction, styling and production.',img:[['summer-hd0.jpg','P'],['summer-hd1.jpg','P'],['summer-hd2.jpg','P']]},
+ {id:'denim-editorial',t:'Denim Editorial',code:'FW26',season:'Fall / Winter 2026',loc:'Buenos Aires, Argentina',kind:'Editorial · Creative Direction & Styling',
+ line:'The brand’s signature fabric, taken out of its everyday context and explored through texture, layering and contrast. Set against a clean studio backdrop, the editorial lets denim take center stage — from wide-leg silhouettes to washed and printed finishes — paired with sharp, minimal pieces and a confident, effortless attitude.',
+ role:'Creative direction, styling and production.',img:[['denim-hd0.jpg','P'],['denim-hd1.jpg','P'],['denim-hd2.jpg','P'],['denim-hd3.jpg','L'],['denim-hd4.jpg','P'],['denim-hd5.jpg','P'],['denim-hd6.jpg','P'],['denim-hd7.jpg','L'],['denim-hd8.jpg','P']]}];
 
 const COLS=['2/7','8/12','1/5','6/11','9/13','3/8','7/12'],OFF=['0','16vh','-4vh','12vh','-8vh','6vh','14vh'];
 $('#scenes').innerHTML=WORKS.map((w,i)=>{const fs=`min(${Math.round(150/Math.max(w.t.length,6)*10)/10}vw,30vh)`,fm=`${Math.min(17,Math.round(88/(0.62*Math.max(...w.t.split(' ').map(x=>x.length)))*10)/10)}vw`;
@@ -337,9 +340,9 @@ $('#cnt').innerHTML=COUNT.map(([n,t])=>`<div><div class="od" data-n="${pad(n)}">
 const vIO=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else if(!v.paused)v.pause()}),{rootMargin:'150px 0px'});
 $$('.sc video').forEach(v=>vIO.observe(v));
 EDITS.forEach(w=>{const AR={P:.8,L:1.6};const arr=w.img.map(([f,o])=>({f,o}));
- const fig=(it,solo)=>`<figure class="it ${it.o}" style="flex:${solo?1:AR[it.o]} 1 0;aspect-ratio:${solo?1:AR[it.o]}"><button class="lbx" data-img="h/${it.f}" aria-label="Open photo"><img src="h/${it.f}" alt="${esc(w.t)}" loading="lazy"></button></figure>`;
- const rows=(n)=>{const r=[];for(let k=0;k<arr.length;k+=n)r.push(arr.slice(k,k+n));return r.map(x=>`<div class="rw">${x.map(it=>fig(it,x.length===1&&n>1)).join('')}</div>`).join('')};
- CPD[w.id]={w,ed:1,film:'',items:`<div class="mix dsk">${rows(3)}</div><div class="mix mbl">${rows(2)}</div>`}});
+ const fig=(it,solo)=>`<figure class="it ${it.o}" style="flex:${solo||AR[it.o]} 1 0;aspect-ratio:${solo||AR[it.o]}"><button class="lbx" data-img="h/${it.f}" aria-label="Open photo"><img src="h/${it.f}" alt="${esc(w.t)}" loading="lazy"></button></figure>`;
+ const rows=(tgt)=>{const R=[];let r=[],sm=0;arr.forEach(it=>{r.push(it);sm+=AR[it.o];if(sm>=tgt-.01){R.push(r);r=[];sm=0}});if(r.length)R.push(r);return R.map(x=>`<div class="rw">${x.map(it=>fig(it,x.length===1&&it.o==='P'?(tgt>2?1.6:1):0)).join('')}</div>`).join('')};
+ CPD[w.id]={w,ed:1,film:'',items:`<div class="mix dsk">${rows(2.4)}</div><div class="mix mbl">${rows(1.6)}</div>`}});
 
 /* campaign pages */
 {
