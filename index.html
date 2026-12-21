@@ -234,9 +234,10 @@ body.campo{overflow:hidden}.dlp{display:inline-flex;width:fit-content;justify-se
 .ec .big{color:#6e6e6c}
 .ec h2{font:800 clamp(52px,11.2vw,210px)/.82 var(--sans);letter-spacing:-.07em;margin:0;text-transform:uppercase;white-space:nowrap}
 .ec .eh p{max-width:460px;color:#a9a9a6;margin:0}
-.ec .strip{display:flex;gap:14px;width:max-content;animation:ecm 70s linear infinite}
-.ec .strip:hover{animation-play-state:paused}
-@keyframes ecm{to{transform:translateX(-50%)}}
+.ec .sw{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;cursor:grab;padding:0 4vw}.ec .sw::-webkit-scrollbar{display:none}.ec .sw.drag{cursor:grabbing}.ec .sw.drag .pc{pointer-events:none}
+.ec .strip{display:flex;gap:14px;width:max-content}
+.ec .pc{border:0;padding:0;background:none;text-align:left;cursor:inherit}.ec .pc .im img,.ec .pc .im video{pointer-events:none;-webkit-user-drag:none;user-select:none}
+.ec .hint{display:flex;justify-content:space-between;padding:0 4vw;margin:0 0 18px;color:#7d7d7a}
 .ec .pc{width:clamp(180px,19vw,290px);flex:none;color:inherit;text-decoration:none}
 .ec .pc .im{aspect-ratio:2/3;overflow:hidden;background:#1c1c1a}
 .ec .pc img,.ec .pc video{width:100%;height:100%;object-fit:cover;display:block}
@@ -258,7 +259,8 @@ body.campo{overflow:hidden}.dlp{display:inline-flex;width:fit-content;justify-se
 </style>
 <section class="ec" id="ecommerce" data-dark>
  <div class="eh"><div><p class="big">'04</p><h2>E-commerce</h2></div><p class="m">One visual language, from campaign to checkout — product photography and video content created for DELAOSTIA’s online store.</p></div>
- <div class="strip" id="ecStrip"></div>
+ <p class="hint m"><span id="ecHint">← Drag to explore →</span><span>53 pieces</span></p>
+ <div class="sw" id="ecSw"><div class="strip" id="ecStrip"></div></div>
  <a class="all m" href="#s-ecom">View all e-commerce work <i>→</i></a>
 </section>
 
@@ -379,8 +381,28 @@ EDITS.forEach(w=>{const AR={P:.8,L:1.6};const arr=w.img.map(([f,o])=>({f,o}));
  CPD[w.id]={w,ed:1,film:'',items:`<div class="mix dsk">${rows(2.4)}</div><div class="mix mbl">${rows(1.6)}</div>`}});
 
 const ECOM=[["p","ecom/p33.jpg",1067,1600],["p","ecom/p28.jpg",1067,1600],["p","ecom/p03.jpg",1067,1600],["v","ecom/v07",720,1280],["p","ecom/p12.jpg",1067,1600],["p","ecom/p36.jpg",1067,1600],["p","ecom/p15.jpg",1067,1600],["p","ecom/p29.jpg",1067,1600],["v","ecom/v03",720,1280],["p","ecom/p13.jpg",1067,1600],["p","ecom/p20.jpg",1067,1600],["p","ecom/p34.jpg",1067,1600],["p","ecom/p26.jpg",900,1600],["v","ecom/v08",720,1280],["p","ecom/p31.jpg",1067,1600],["p","ecom/p10.jpg",1067,1600],["p","ecom/p40.jpg",1067,1600],["p","ecom/p06.jpg",1067,1600],["v","ecom/v04",720,1280],["p","ecom/p37.jpg",1067,1600],["p","ecom/p01.jpg",1024,1536],["p","ecom/p02.jpg",1024,1536],["p","ecom/p04.jpg",1066,1600],["v","ecom/v02",720,1280],["p","ecom/p05.jpg",1067,1600],["p","ecom/p07.jpg",1066,1600],["p","ecom/p08.jpg",1067,1600],["p","ecom/p09.jpg",1067,1600],["v","ecom/v09",720,1280],["p","ecom/p11.jpg",1067,1600],["p","ecom/p14.jpg",1067,1600],["p","ecom/p16.jpg",1067,1600],["p","ecom/p17.jpg",1067,1600],["v","ecom/v00",720,1280],["p","ecom/p18.jpg",1067,1600],["p","ecom/p19.jpg",1067,1600],["p","ecom/p21.jpg",1067,1600],["p","ecom/p22.jpg",1067,1600],["v","ecom/v01",720,1280],["p","ecom/p23.jpg",673,874],["p","ecom/p24.jpg",673,874],["p","ecom/p25.jpg",673,874],["p","ecom/p27.jpg",1600,1067],["v","ecom/v05",720,1280],["p","ecom/p30.jpg",1067,1600],["p","ecom/p32.jpg",1067,1600],["p","ecom/p35.jpg",1067,1600],["p","ecom/p38.jpg",1067,1600],["v","ecom/v06",720,1280],["p","ecom/p39.jpg",1067,1600],["p","ecom/p41.jpg",1067,1600],["v","ecom/v10",720,1280],["v","ecom/v11",720,1280]];
-{const pick=ECOM.slice(0,14);const it=([k,f],i)=>`<a class="pc" href="#s-ecom"><div class="im">${k==='p'?`<img src="${f}" alt="DELAOSTIA e-commerce" loading="lazy">`:`<video src="${f}.mp4" poster="${f}.jpg" muted loop playsinline autoplay preload="metadata"></video>`}</div><small class="m"><span>${String(i+1).padStart(2,'0')}</span><span>${k==='p'?'Photo':'Video'}</span></small></a>`;
- $('#ecStrip').innerHTML=pick.map(it).join('')+pick.map(it).join('');}
+{const n=ECOM.length;const it=([k,f],i)=>`<button type="button" class="pc lbx" ${k==='p'?`data-img="${f}"`:`data-vid="${f}.mp4"`} aria-label="Open piece ${i+1}"><div class="im">${k==='p'?`<img src="${f}" alt="DELAOSTIA e-commerce" loading="lazy" draggable="false">`:`<video data-src="${f}.mp4" poster="${f}.jpg" muted loop playsinline preload="none"></video>`}</div><small class="m"><span>${String(i+1).padStart(2,'0')} / ${n}</span><span>${k==='p'?'Photo':'Video'}</span></small></button>`;
+ $('#ecStrip').innerHTML=ECOM.map(it).join('')+ECOM.map(it).join('');
+ $$('#ecStrip video').forEach(v=>vIO.observe(v));
+ const sw=$('#ecSw'),desk=matchMedia('(hover: hover) and (pointer: fine)').matches;
+ if(!desk)$('#ecHint').textContent='← Swipe to explore →';
+ const half=()=>$('#ecStrip').scrollWidth/2;
+ const wrap=()=>{const h=half();if(sw.scrollLeft>=h)sw.scrollLeft-=h;else if(sw.scrollLeft<=0)sw.scrollLeft+=h};
+ sw.addEventListener('scroll',wrap,{passive:true});
+ let hover=false,drag=null,moved=false,last=performance.now(),vis=false,acc=0;
+ new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(sw);
+ if(desk){
+  sw.addEventListener('mouseenter',()=>hover=true);sw.addEventListener('mouseleave',()=>{hover=false;drag=null;sw.classList.remove('drag')});
+  sw.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;drag={x:e.clientX,s:sw.scrollLeft};moved=false});
+  addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>5){moved=true;sw.classList.add('drag')}sw.scrollLeft=drag.s-dx});
+  addEventListener('pointerup',()=>{if(drag){drag=null;setTimeout(()=>sw.classList.remove('drag'),0)}});
+  sw.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
+  sw.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;},{passive:true});
+  const loop=t=>{const dt=Math.min(64,t-last);last=t;if(vis&&!hover&&!drag&&!document.hidden){acc+=dt*0.06;const px=Math.floor(acc);if(px){sw.scrollLeft+=px;acc-=px}}requestAnimationFrame(loop)};
+  requestAnimationFrame(t=>{last=t;loop(t)});
+ }
+ requestAnimationFrame(()=>{sw.scrollLeft=1});
+}
 
 /* campaign pages */
 {
