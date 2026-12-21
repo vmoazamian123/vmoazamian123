@@ -373,7 +373,7 @@ if(!reduce){document.head.append(css);document.documentElement.classList.add('an
 {
 const box=document.getElementById('por'),img=box&&box.querySelector('img');
 const reduceM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const desk=matchMedia('(hover: hover) and (pointer: fine)').matches&&innerWidth>700;
+const desk=false; /* only blink: no head movement */
 const start=()=>{
  const cv=document.createElement('canvas');const gl=cv.getContext('webgl',{premultipliedAlpha:true,alpha:true,antialias:false});
  if(!gl)return;
@@ -424,7 +424,7 @@ const start=()=>{
   if(now>nb){bs=now;nb=now+500+Math.random()*120;dbl=false}
   const bt=now-bs,bd=170;let b=bt<bd?Math.sin(Math.PI*bt/bd):0;if(dbl&&bt>bd+90&&bt<2*bd+90)b=Math.sin(Math.PI*(bt-bd-90)/bd);b=Math.min(1,b*1.15);
   cx+=(gx-cx)*.075;cy+=(gy-cy)*.075;
-  gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform2f(um,cx,cy);gl.uniform1f(ub,hasC?b*b*(3.-2.*b):0);gl.uniform1f(ubr,Math.sin(now/1000*1.6));gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};
+  gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform2f(um,cx,cy);gl.uniform1f(ub,hasC?b*b*(3.-2.*b):0);gl.uniform1f(ubr,0.);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};
  requestAnimationFrame(loop);
 };
 if(box&&img&&!reduceM){img.complete&&img.naturalWidth?start():img.addEventListener('load',start,{once:true})}
