@@ -43,7 +43,6 @@ body.menu .pill .dot{transform:scale(1.6)}
 <div class="ch">
  <a class="logo" href="#top">vm.</a>
  <div class="pills"><button class="pill" id="menuBtn" aria-expanded="false"><span id="menuTx">Menu</span><span class="dot"></span></button><a class="pill" href="#contact">Contact<span class="arr">→</span></a></div>
- <div class="tr m"><span>Buenos Aires</span><span id="clock">--:--</span></div>
  <a class="bl m" href="#works"><svg width="11" height="11" viewBox="0 0 11 11" fill="currentColor"><rect width="4.5" height="4.5"/><rect x="6.5" width="4.5" height="4.5"/><rect y="6.5" width="4.5" height="4.5"/><rect x="6.5" y="6.5" width="4.5" height="4.5"/></svg>Work</a>
  <span class="br m" id="scrollHint">Scroll ↓</span>
 </div>
@@ -421,7 +420,7 @@ const mb=$('#menuBtn');const setMenu=o=>{document.body.classList.toggle('menu',o
 mb.onclick=()=>setMenu(!document.body.classList.contains('menu'));
 addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 /* clock */
-const tick=()=>{try{$('#clock').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'America/Argentina/Buenos_Aires',hour:'2-digit',minute:'2-digit'}).format(new Date())+' ART'}catch(e){}};tick();setInterval(tick,30000);
+const tick=()=>{try{if($('#clock'))$('#clock').textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'America/Argentina/Buenos_Aires',hour:'2-digit',minute:'2-digit'}).format(new Date())+' ART'}catch(e){}};tick();setInterval(tick,30000);
 /* copy */
 $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText('vmoazamian@gmail.com');$('#cp').textContent='Copied'}catch(e){$('#cp').textContent='vmoazamian@gmail.com'}};
 /* counters on view */
