@@ -81,8 +81,8 @@ body.menu .mn .ft{opacity:1}
 .hero .por{position:absolute;left:50%;bottom:0;height:min(94vh,118vw);aspect-ratio:1122/1402;transform:translateX(-50%);will-change:transform;z-index:2}
 .hero .por img,.hero .por canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hero .por.gl img{visibility:hidden}
-.name{position:absolute;left:0;right:0;top:31vh;transform:translateY(-50%);display:grid;grid-template-columns:1fr 1fr;column-gap:max(22vw,36vh);align-items:start;padding:0 2.6vw;white-space:nowrap;font:800 min(7vw,16vh,calc((94.8vw - max(22vw,36vh)) / 10.4))/.8 var(--sans);letter-spacing:-.075em;z-index:1;pointer-events:none;margin:0}
-.name em{font-style:normal;position:relative;display:block}.name em:first-child{justify-self:end}.name em:last-child{justify-self:start}
+.name{position:absolute;left:0;right:0;top:31vh;transform:translateY(-50%);display:flex;justify-content:space-between;padding:0 2.6vw;white-space:nowrap;font:800 min(8vw,18vh,calc((94.8vw - max(24vw,36vh)) / 9.1))/.8 var(--sans);letter-spacing:-.075em;z-index:1;pointer-events:none;margin:0}
+.name em{font-style:normal;position:relative;display:block}
 .name span{display:inline-block;will-change:transform}
 .name small{position:absolute;right:.06em;top:100%;margin-top:.32em;font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
 .hero .lab{position:absolute;z-index:3;right:5vw;top:auto;bottom:9vh;display:flex;gap:56px}
@@ -337,6 +337,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const pad=n=>String(n).padStart(2,'0');
 /* name letters */
 $('#name').innerHTML='<em>'+[...'valentina'].map(c=>`<span>${c}</span>`).join('')+'</em><em>'+[...'moazamian'].map(c=>`<span>${c}</span>`).join('')+'<small>Creative Director</small></em>';
+const placeDoll=()=>{const P=$('#por'),E=$$('#name em');if(!P||E.length<2)return;if(innerWidth<=700){P.style.left='';return}const a=E[0].offsetLeft+E[0].offsetWidth,b=E[1].offsetLeft;P.style.left=((a+b)/2)+'px'};placeDoll();addEventListener('resize',placeDoll);document.fonts&&document.fonts.ready.then(placeDoll);
 /* experience */
 const rows=a=>a.map(([d,t,o])=>`<div class="row"><span class="d m">${esc(d)}</span><div><b>${esc(t)}</b><span class="o">${esc(o)}</span></div></div>`).join('');
 $('#jobs').innerHTML=rows(JOBS);$('#edu').innerHTML=rows(EDU);
