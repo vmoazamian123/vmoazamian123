@@ -245,6 +245,7 @@ body.campo{overflow:hidden}.dlp{display:inline-flex;width:fit-content;justify-se
 .ec .all{display:inline-flex;align-items:center;gap:16px;margin:9vh 4vw 0;padding:8px 8px 8px 26px;border-radius:99px;background:#f2f2f0;color:#111;font-size:15px;letter-spacing:.1em;text-decoration:none;transition:transform .3s}
 .ec .all:hover{transform:scale(1.04)}
 .ec .all i{font-style:normal;width:38px;height:38px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center}
+.ec.st{background:var(--bg);color:var(--ink);border-top:1px solid #d6d6d3}.ec.st .big{color:#9a9a97}.ec.st .eh p{color:#555}.ec.st .hint,.ec.st .pc small{color:#7d7d7a}.ec.st .pc .im{background:#dcdcda}.ec.st .all{background:#111;color:#f2f2f0}.ec.st .all i{background:#f2f2f0;color:#111}.ec.st .pc{text-decoration:none}.ec.st .pc .im img{transition:transform .8s cubic-bezier(.16,1,.3,1)}.ec.st .pc:hover .im img{transform:scale(1.04)}
 @media(max-width:700px){.ec h2{font-size:13.6vw}.ec{padding:90px 0 80px}.ec .eh{flex-direction:column;align-items:flex-start;padding:0 18px;margin-bottom:40px}.ec .pc{width:44vw}.ec .all{margin:50px 18px 0}}
 .camp.dk{background:#0c0c0b;color:#f2f2f0}
 .camp.dk .x{background:#f2f2f0;color:#111}
@@ -262,6 +263,12 @@ body.campo{overflow:hidden}.dlp{display:inline-flex;width:fit-content;justify-se
  <p class="hint m"><span id="ecHint">← Drag to explore →</span><span>53 pieces</span></p>
  <div class="sw" id="ecSw"><div class="strip" id="ecStrip"></div></div>
  <a class="all m" href="#s-ecom">View all e-commerce work <i>→</i></a>
+</section>
+<section class="ec st" id="styling">
+ <div class="eh"><div><p class="big">'05</p><h2>Styling</h2></div><p class="m">Translating creative concepts into visual identity through clothing, silhouettes, textures and composition — every campaign and editorial I have styled.</p></div>
+ <p class="hint m"><span id="stHint">← Drag to explore →</span><span id="stCount"></span></p>
+ <div class="sw" id="stSw"><div class="strip" id="stStrip"></div></div>
+ <a class="all m" href="#s-styling">View all styling work <i>→</i></a>
 </section>
 
 <div class="camp" id="camp" role="dialog" aria-modal="true" aria-label="Campaign" hidden><button class="x m" id="campX">← Go back</button><div id="campC"></div></div>
@@ -388,6 +395,30 @@ const ECOM=[["p","ecom/p33.jpg",1067,1600],["p","ecom/p28.jpg",1067,1600],["p","
  const sw=$('#ecSw'),desk=matchMedia('(hover: hover) and (pointer: fine)').matches;
  if(!desk)$('#ecHint').textContent='← Swipe to explore →';
  const half=()=>$('#ecStrip').scrollWidth/2;
+ const wrap=()=>{const h=half();if(sw.scrollLeft>=h)sw.scrollLeft-=h;else if(sw.scrollLeft<=0)sw.scrollLeft+=h};
+ sw.addEventListener('scroll',wrap,{passive:true});
+ let hover=false,drag=null,moved=false,last=performance.now(),vis=false,acc=0;
+ new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(sw);
+ if(desk){
+  sw.addEventListener('mouseenter',()=>hover=true);sw.addEventListener('mouseleave',()=>{hover=false;drag=null;sw.classList.remove('drag')});
+  sw.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;drag={x:e.clientX,s:sw.scrollLeft};moved=false});
+  addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>5){moved=true;sw.classList.add('drag')}sw.scrollLeft=drag.s-dx});
+  addEventListener('pointerup',()=>{if(drag){drag=null;setTimeout(()=>sw.classList.remove('drag'),0)}});
+  sw.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
+  sw.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;},{passive:true});
+  const loop=t=>{const dt=Math.min(64,t-last);last=t;if(vis&&!hover&&!drag&&!document.hidden){acc+=dt*0.06;const px=Math.floor(acc);if(px){sw.scrollLeft+=px;acc-=px}}requestAnimationFrame(loop)};
+  requestAnimationFrame(t=>{last=t;loop(t)});
+ }
+ requestAnimationFrame(()=>{sw.scrollLeft=1});
+}
+
+{const SRC=[...WORKS.map(w=>({id:w.id,t:w.t,k:'Campaign',im:[...(w.img||[]),...(w.x||[])].map(a=>a[0])})),...EDITS.map(w=>({id:w.id,t:w.t,k:'Editorial',im:w.img.map(a=>a[0])}))].filter(w=>w.im.length);
+ const ST=[];for(let r=0;r<4;r++)SRC.forEach(w=>{const f=w.im[r];if(f)ST.push({...w,f})});
+ const it=(o)=>`<a class="pc" href="#c-${o.id}" aria-label="${esc(o.t)}"><div class="im"><img src="h/${o.f}" alt="${esc(o.t)}" loading="lazy" draggable="false"></div><small class="m"><span>${esc(o.t)}</span><span>${o.k}</span></small></a>`;
+ $('#stStrip').innerHTML=ST.map(it).join('')+ST.map(it).join('');$('#stCount').textContent=SRC.length+' works';
+ const sw=$('#stSw'),desk=matchMedia('(hover: hover) and (pointer: fine)').matches;
+ if(!desk)$('#stHint').textContent='← Swipe to explore →';
+ const half=()=>$('#stStrip').scrollWidth/2;
  const wrap=()=>{const h=half();if(sw.scrollLeft>=h)sw.scrollLeft-=h;else if(sw.scrollLeft<=0)sw.scrollLeft+=h};
  sw.addEventListener('scroll',wrap,{passive:true});
  let hover=false,drag=null,moved=false,last=performance.now(),vis=false,acc=0;
